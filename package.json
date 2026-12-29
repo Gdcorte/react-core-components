@@ -16,6 +16,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./routing": "./dist/providers/i18n/routing.js",
     "./package.json": "./package.json",
     "./media.css": "./dist/media.css",
     "./theme.css": "./dist/theme.css"
