@@ -24,7 +24,7 @@ jobs:
       - name: Create Tag
         run: |
           tagVersion=v$(cat package.json | jq '.version' -r)
-          git config user.name "auto-publisher"
+          git config user.name "gdc-autoPublish"
           git tag $tagVersion
           git push --tags
         shell: bash

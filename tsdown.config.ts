@@ -9,6 +9,11 @@ export default defineConfig({
   exports: false,
   clean: true,
   unbundle: true,
+  checks: {
+    //With unbundle: true, the module level directive is already preserved.
+    moduleLevelDirective: false,
+  },
+
   css: {
     inject: true,
   },
