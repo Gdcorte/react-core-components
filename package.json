@@ -18,8 +18,8 @@
     ".": "./dist/index.js",
     "./routing": "./dist/providers/i18n/routing.js",
     "./package.json": "./package.json",
-    "./media.css": "./dist/media.css",
-    "./theme.css": "./dist/theme.css"
+    "./media.css": "./dist/styles/media.css",
+    "./theme.css": "./dist/providers/theme/theme.css"
   },
   "types": "dist/index.d.ts",
   "scripts": {

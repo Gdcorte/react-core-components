@@ -21,15 +21,4 @@ export default defineConfig({
   outputOptions: {
     codeSplitting: true,
   },
-
-  copy: [
-    {
-      from: 'dist/styles/media.css',
-      to: 'dist/',
-    },
-    {
-      from: 'dist/providers/theme/theme.css',
-      to: 'dist/',
-    },
-  ],
 });
