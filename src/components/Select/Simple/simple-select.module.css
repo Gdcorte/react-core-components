@@ -57,7 +57,7 @@
     cursor: not-allowed;
 
     &>* {
-      background: var(--primary-bg-hov);
+      background: var(--text-disable);
     }
   }
 }
