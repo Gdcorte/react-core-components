@@ -1,41 +1,28 @@
-@import "../../../../styles/media.css";
-
 .container {
   box-sizing: border-box;
-  container-type: size;
-
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
-  background: transparent;
-  box-shadow: none;
+  padding: 6px;
   border: none;
+  border-radius: 6px;
+  box-shadow: none;
+  background: transparent;
   outline: none;
-
-
-  aspect-ratio: 1 / 1;
-
-  height: 100%;
-  max-height: 60px;
-
   cursor: pointer;
 
   & svg {
-    box-sizing: border-box;
-    aspect-ratio: 1 / 1;
-    padding: 10cqh;
-    height: 100%;
-
-
-    @media (--tablet) {
-      padding: 0;
-      height: 100%;
-    }
+    width: 24px;
+    height: 24px;
   }
 
-  & :hover {
-    border-radius: 6px;
+  &:hover,
+  &:focus-visible {
     background: var(--primary-bg-hov);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
   }
 }

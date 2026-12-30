@@ -2,7 +2,7 @@
   display: flex;
 
   gap: 4px;
-  padding: 4px 0;
+  padding: 4px;
 
   border: 1px solid var(--text);
   border-radius: 6px;
@@ -15,20 +15,22 @@
 }
 
 .trigger {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
 
   gap: 4px;
-  box-shadow: none;
+  padding: 6px;
   border: none;
+  border-radius: 6px;
+  box-shadow: none;
   background: inherit;
   color: inherit;
   cursor: pointer;
   outline: none;
 
-  & :hover {
-    border-radius: 5px;
+  &:hover {
     background: var(--primary-bg-hov);
   }
 }
@@ -38,17 +40,24 @@
   outline: none;
   cursor: pointer;
 
-  & :hover {
+  /* Highlights go on the rendered option, not on this wrapper, so options that
+     set their own data-color are highlighted with their own preset */
+  &>* {
+    box-sizing: content-box;
+    padding: 6px;
+    border-radius: 6px;
+  }
+
+  /* Radix sets this for both mouse hover and keyboard focus */
+  &[data-highlighted]>* {
     background: var(--primary-bg-hov);
   }
-}
 
-[data-state="checked"].option {
-  background: var(--background-disable);
-  border-radius: 5px;
-  cursor: not-allowed;
+  &[data-state="checked"] {
+    cursor: not-allowed;
 
-  & :hover {
-    background: unset;
+    &>* {
+      background: var(--primary-bg-hov);
+    }
   }
 }

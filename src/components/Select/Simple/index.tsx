@@ -46,6 +46,8 @@ export default function SimpleSelect({
       <Select.Content
         className={`${styles.content} ${contentClass}`}
         position="popper"
+        align="center"
+        sideOffset={4}
       >
         {values.map((option: string) => (
           <Select.Item key={option} className={styles.option} value={option}>

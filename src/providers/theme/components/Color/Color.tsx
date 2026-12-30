@@ -33,7 +33,6 @@ export default function ColorPicker() {
   return (
     <SimpleSelect
       onSelect={handleSelection}
-      triggerClass={styles['select-trigger-sizing']}
       values={baseColors}
       selected={color}
       defaultValue="green"
