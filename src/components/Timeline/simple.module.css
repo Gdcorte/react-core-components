@@ -17,6 +17,8 @@
     column-gap: 12px;
     padding-bottom: 24px;
 
+    pointer-events: none;
+
     &::before {
         content: "";
         position: absolute;
@@ -57,6 +59,8 @@
     place-items: center;
 
     cursor: pointer;
+    pointer-events: auto;
+    color: inherit;
     width: var(--node-size);
     height: var(--node-size);
 
@@ -73,26 +77,69 @@
         aspect-ratio: 1/1;
         object-fit: contain;
     }
+
+    transition: transform 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+
+    &:focus-visible {
+        outline: 2px solid var(--text);
+        outline-offset: 3px;
+    }
+
+    &[aria-expanded="true"] {
+        border-color: var(--primary-bg-hov);
+        box-shadow: 0 0 0 3px var(--primary-bg-hov);
+    }
 }
 
 .label {
     grid-row: 1;
     grid-column: 3;
+    justify-self: start;
+
     display: flex;
     flex-direction: column;
     gap: 2px;
+
     font-size: 0.75rem;
     line-height: 1.2;
     overflow-wrap: anywhere;
+
+    cursor: pointer;
+    pointer-events: auto;
+    transform-origin: left center;
+    transition: transform 150ms;
 }
 
 .event:nth-child(odd) .label {
     grid-column: 1;
+    justify-self: end;
     text-align: right;
+    transform-origin: right center;
 }
 
 .name {
     font-weight: bold;
+}
+
+@media (--mouse) {
+    .node:hover {
+        transform: scale(1.12);
+        border-color: var(--primary-bg-hov);
+
+        &+.label {
+            transform: scale(1.12);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .node,
+    .label {
+        transition: none;
+    }
 }
 
 @media not (--tablet) {
@@ -128,14 +175,16 @@
         }
 
         & .label {
-            --label-width: calc(200% - 12px);
-
             grid-row: 3;
             grid-column: 1;
             align-self: start;
-            width: var(--label-width);
-            margin-left: calc(var(--node-size) / 2 - var(--label-width) / 2);
+            justify-self: start;
+            width: max-content;
+            max-width: calc(200% - 12px);
+            margin-left: calc(var(--node-size) / 2);
+            translate: -50%;
             text-align: center;
+            transform-origin: center;
         }
 
         & .event:nth-child(odd) .label {
@@ -144,9 +193,11 @@
         }
 
         & .event:first-child .label {
-            width: 100%;
+            max-width: 100%;
             margin-left: 0;
+            translate: none;
             text-align: left;
+            transform-origin: left center;
         }
 
         & .event:last-child:not(:first-child) {
@@ -157,9 +208,12 @@
             }
 
             & .label {
-                width: auto;
-                margin-left: calc(var(--node-size) / 2);
+                justify-self: end;
+                max-width: calc(100% - var(--node-size) / 2);
+                margin-left: 0;
+                translate: none;
                 text-align: right;
+                transform-origin: right center;
             }
         }
     }

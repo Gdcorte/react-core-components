@@ -1,5 +1,7 @@
 // TODO: Storybook
-import type { CSSProperties, ReactNode } from 'react';
+'use client';
+
+import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 import styles from './simple.module.css';
 
 export type SimpleTimelineEvent = {
@@ -23,8 +25,15 @@ export default function SimpleTimeline({
   events,
   options = { desktopOrientation: 'horizontal' },
 }: SimpleTimelineProps) {
+  const baseId = useId();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   const nodes = events.map((node, index) => {
     console.info(node);
+
+    const nodeId = `${baseId}-${index}`;
+    const isOpen = openIndex === index;
+
     return (
       <li
         data-name={node.name ?? 'annonymous'}
@@ -32,12 +41,20 @@ export default function SimpleTimeline({
         className={styles.event}
         style={{ '--column': index + 1 } as CSSProperties}
       >
-        <span className={styles.node}>{node.logo}</span>
+        <button
+          type="button"
+          id={nodeId}
+          className={styles.node}
+          aria-expanded={isOpen}
+          onClick={() => setOpenIndex(isOpen ? null : index)}
+        >
+          {node.logo}
+        </button>
 
-        <div className={styles.label}>
+        <label htmlFor={nodeId} className={styles.label}>
           {node.name && <span className={styles.name}>{node.name}</span>}
           <span className={styles.time}>{node.timeDisplay}</span>
-        </div>
+        </label>
       </li>
     );
   });
