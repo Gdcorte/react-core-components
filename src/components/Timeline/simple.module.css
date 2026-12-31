@@ -1,0 +1,6 @@
+.node {
+    & svg {
+        max-width: 32px;
+        aspect-ratio: 1/1;
+    }
+}
