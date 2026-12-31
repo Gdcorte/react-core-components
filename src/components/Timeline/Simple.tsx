@@ -1,7 +1,13 @@
 // TODO: Storybook
 'use client';
 
-import { useId, useState, type CSSProperties, type ReactNode } from 'react';
+import {
+  useId,
+  useMemo,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import styles from './simple.module.css';
 
 export type SimpleTimelineEvent = {
@@ -14,6 +20,7 @@ export type SimpleTimelineEvent = {
 
 export type SimpleTimelineOptions = {
   desktopOrientation?: 'horizontal' | 'vertical';
+  sortBy?: 'newest' | 'oldest';
 };
 
 export type SimpleTimelineProps = {
@@ -23,14 +30,23 @@ export type SimpleTimelineProps = {
 
 export default function SimpleTimeline({
   events,
-  options = { desktopOrientation: 'horizontal' },
+  options = { desktopOrientation: 'horizontal', sortBy: 'newest' },
 }: SimpleTimelineProps) {
   const baseId = useId();
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const nodes = events.map((node, index) => {
-    console.info(node);
+  const sortedEvents = useMemo(
+    () =>
+      [...events].sort((a, b) => {
+        if (options.sortBy === 'oldest') {
+          return a.start.getTime() - b.start.getTime();
+        }
+        return b.start.getTime() - a.start.getTime();
+      }),
+    [events],
+  );
 
+  const nodes = sortedEvents.map((node, index) => {
     const nodeId = `${baseId}-${index}`;
     const isOpen = openIndex === index;
 
